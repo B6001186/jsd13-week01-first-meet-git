@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GenMate Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 40px;
+      color: #1a1a2e;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 18px 20px 22px;
+    }
+    .card-body h2 {
+      font-size: 1.4rem;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+    .card-body p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .card-body p span {
+      font-weight: 600;
+      color: #333;
+    }
+    .ig-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #e1306c;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .ig-link:hover {
+      text-decoration: underline;
+    }
+  </style>
+</head>
+<body>
+  <h1>✨ GenMate</h1>
+  <div class="grid" id="cardGrid"></div>
+  <script>
+    const genMateDatabase = [
+      { id: 1, name: "Delta", age: 28, gender: "Female", igAccount: "delvilnotdevil" },
+      { id: 2, name: "Base", age: 31, gender: "Male", igAccount: "base_jp" },
+      { id: 3, name: "Touch", age: 24, gender: "Male", igAccount: "touch_touchpol" },
+      { id: 4, name: "Por", age: 24, gender: "Male", igAccount: "sp0i2" },
+      { id: 5, name: "Faii", age: 27, gender: "Female", igAccount: "at_bloomday" },
+    ];
+
+    const grid = document.getElementById('cardGrid');
+
+    genMateDatabase.forEach(person => {
+      const card = document.createElement('div');
+      card.className = 'card';
+
+      const img = document.createElement('img');
+      img.src = `https://cataas.com/cat?${person.id}`;
+      img.alt = `${person.name}'s cat`;
+
+      const body = document.createElement('div');
+      body.className = 'card-body';
+
+      body.innerHTML = `
+        <h2>${person.name}</h2>
+        <p><span>Age:</span> ${person.age}</p>
+        <p><span>Gender:</span> ${person.gender}</p>
+        <a class="ig-link" href="https://instagram.com/${person.igAccount}" target="_blank">@${person.igAccount}</a>
+      `;
+
+      card.appendChild(img);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  </script>
+</body>
+</html>
