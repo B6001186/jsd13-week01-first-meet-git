@@ -4,7 +4,7 @@ let genMateDatabase = [
     id: 1,
     name: "Delta",
     age: 28,
-    gender: "Male",
+    gender: "Female",
     igAccount: "delvilnotdevil"
   },
   {
