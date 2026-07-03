@@ -3,205 +3,117 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HTML Tags Demo</title>
+  <title>GenMate Profile</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      background: #f0f2f5;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 40px 20px;
+      min-height: 100vh;
+    }
+    h1 {
+      margin-bottom: 40px;
+      color: #1a1a2e;
+      font-size: 2.5rem;
+      letter-spacing: 2px;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 28px;
+      max-width: 1200px;
+      width: 100%;
+    }
+    .card {
+      background: #fff;
+      border-radius: 18px;
+      overflow: hidden;
+      box-shadow: 0 8px 24px rgba(0,0,0,0.1);
+      transition: transform 0.25s ease, box-shadow 0.25s ease;
+    }
+    .card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 14px 34px rgba(0,0,0,0.15);
+    }
+    .card img {
+      width: 100%;
+      height: 200px;
+      object-fit: cover;
+    }
+    .card-body {
+      padding: 18px 20px 22px;
+    }
+    .card-body h2 {
+      font-size: 1.4rem;
+      color: #1a1a2e;
+      margin-bottom: 10px;
+    }
+    .card-body p {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 6px;
+    }
+    .card-body p span {
+      font-weight: 600;
+      color: #333;
+    }
+    .ig-link {
+      display: inline-block;
+      margin-top: 10px;
+      color: #e1306c;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+    }
+    .ig-link:hover {
+      text-decoration: underline;
+    }
+  </style>
 </head>
 <body>
+  <h1>✨ GenMate</h1>
+  <div class="grid" id="cardGrid"></div>
+  <script>
+    const genMateDatabase = [
+      { id: 1, name: "Delta", age: 28, gender: "Female", igAccount: "delvilnotdevil" },
+      { id: 2, name: "Base", age: 31, gender: "Male", igAccount: "base_jp" },
+      { id: 3, name: "Touch", age: 24, gender: "Male", igAccount: "touch_touchpol" },
+      { id: 4, name: "Por", age: 24, gender: "Male", igAccount: "sp0i2" },
+      { id: 5, name: "Faii", age: 27, gender: "Female", igAccount: "at_bloomday" },
+    ];
 
-  <header>
-    <h1>HTML Tags Demo</h1>
-    <nav>
-      <ul>
-        <li><a href="#text">Text</a></li>
-        <li><a href="#lists">Lists</a></li>
-        <li><a href="#media">Links &amp; Images</a></li>
-        <li><a href="#table">Table</a></li>
-        <li><a href="#form">Form</a></li>
-      </ul>
-    </nav>
-  </header>
+    const grid = document.getElementById('cardGrid');
 
-  <main>
+    genMateDatabase.forEach(person => {
+      const card = document.createElement('div');
+      card.className = 'card';
 
-    <section id="introduction">
-      <h2>Introduction</h2>
-      <p>This page demonstrates commonly used <strong>HTML tags</strong> in a single document. It is built with <em>semantic HTML</em> only — no CSS or JavaScript.</p>
-      <p>Use the <code>View Page Source</code> feature in your browser to inspect the markup.</p>
-    </section>
+      const img = document.createElement('img');
+      img.src = `https://cataas.com/cat?${person.id}`;
+      img.alt = `${person.name}'s cat`;
 
-    <hr>
+      const body = document.createElement('div');
+      body.className = 'card-body';
 
-    <section id="text">
-      <h2>Text Elements</h2>
+      body.innerHTML = `
+        <h2>${person.name}</h2>
+        <p><span>Age:</span> ${person.age}</p>
+        <p><span>Gender:</span> ${person.gender}</p>
+        <a class="ig-link" href="https://instagram.com/${person.igAccount}" target="_blank">@${person.igAccount}</a>
+      `;
 
-      <h3>Headings</h3>
-      <h1>Heading 1</h1>
-      <h2>Heading 2</h2>
-      <h3>Heading 3</h3>
-      <h4>Heading 4</h4>
-      <h5>Heading 5</h5>
-      <h6>Heading 6</h6>
-
-      <h3>Inline Text</h3>
-      <p><strong>Strong importance</strong>, <em>emphasised text</em>, <small>small text</small>, and <code>inline code</code>.</p>
-
-      <h3>Blockquote</h3>
-      <blockquote cite="https://developer.mozilla.org/en-US/docs/Web/HTML">
-        HTML (HyperText Markup Language) is the most basic building block of the Web.
-      </blockquote>
-
-      <h3>Preformatted Text</h3>
-      <pre>function hello() {
-  console.log("Hello, world!");
-}</pre>
-
-      <p>Line break after this sentence.<br>Here is the next line.</p>
-
-    </section>
-
-    <hr>
-
-    <section id="lists">
-      <h2>Lists</h2>
-
-      <h3>Ordered List</h3>
-      <ol>
-        <li>First item</li>
-        <li>Second item</li>
-        <li>Third item</li>
-      </ol>
-
-      <h3>Unordered List</h3>
-      <ul>
-        <li>Apple</li>
-        <li>Banana</li>
-        <li>Cherry</li>
-      </ul>
-
-      <h3>Description List</h3>
-      <dl>
-        <dt>HTML</dt>
-        <dd>HyperText Markup Language</dd>
-        <dt>CSS</dt>
-        <dd>Cascading Style Sheets</dd>
-      </dl>
-    </section>
-
-    <hr>
-
-    <section id="media">
-      <h2>Links and Images</h2>
-
-      <h3>Links</h3>
-      <p>Visit <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank">MDN HTML documentation</a> for more details.</p>
-
-      <h3>Image with Figure</h3>
-      <figure>
-        <img src="https://via.placeholder.com/400x200" alt="Placeholder image showing a 400 by 200 rectangle">
-        <figcaption>A placeholder image used for demonstration purposes.</figcaption>
-      </figure>
-    </section>
-
-    <hr>
-
-    <section id="table">
-      <h2>Table</h2>
-
-      <table>
-        <caption>Sample Data Table</caption>
-        <thead>
-          <tr>
-            <th>Name</th>
-            <th>Role</th>
-            <th>Language</th>
-          </tr>
-        </thead>
-        <tbody>
-          <tr>
-            <td>Alice</td>
-            <td>Designer</td>
-            <td>HTML &amp; CSS</td>
-          </tr>
-          <tr>
-            <td>Bob</td>
-            <td>Developer</td>
-            <td>JavaScript</td>
-          </tr>
-          <tr>
-            <td>Carol</td>
-            <td>Instructor</td>
-            <td>Python</td>
-          </tr>
-        </tbody>
-      </table>
-    </section>
-
-    <hr>
-
-    <section id="form">
-      <h2>Form</h2>
-
-      <form action="#" method="get">
-        <fieldset>
-          <legend>Personal Information</legend>
-
-          <div>
-            <label for="name">Name:</label>
-            <input type="text" id="name" name="name">
-          </div>
-
-          <div>
-            <label for="email">Email:</label>
-            <input type="email" id="email" name="email">
-          </div>
-
-          <div>
-            <label for="message">Message:</label>
-            <textarea id="message" name="message" rows="4"></textarea>
-          </div>
-
-          <div>
-            <label for="course">Course:</label>
-            <select id="course" name="course">
-              <option value="html">HTML</option>
-              <option value="css">CSS</option>
-              <option value="js">JavaScript</option>
-            </select>
-          </div>
-
-          <div>
-            <button type="submit">Submit</button>
-          </div>
-
-        </fieldset>
-      </form>
-    </section>
-
-    <hr>
-
-    <section>
-      <h2>Media</h2>
-
-      <h3>Audio</h3>
-      <audio controls src="https://www.soundhelix.com/examples/mp3/SoundHelix-Song-1.mp3">
-        Your browser does not support the audio element.
-      </audio>
-
-      <h3>Video</h3>
-      <video controls width="400" src="https://www.w3schools.com/html/mov_bbb.mp4">
-        Your browser does not support the video element.
-      </video>
-    </section>
-
-    <aside>
-      <h2>Aside Note</h2>
-      <p>This content is tangentially related to the main page. The <code>&lt;aside&gt;</code> element is used for side notes, pull quotes, or related links.</p>
-    </aside>
-
-  </main>
-
-  <footer>
-    <p><small>&copy; 2026 HTML Tags Demo. Built for educational purposes.</small></p>
-  </footer>
-
+      card.appendChild(img);
+      card.appendChild(body);
+      grid.appendChild(card);
+    });
+  </script>
 </body>
 </html>
